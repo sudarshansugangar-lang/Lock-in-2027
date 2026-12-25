@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17191d">
+<title>LOCK IN — 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+ --bg:#17191d;--panel:#202329;--panel2:#262a31;--line:rgba(255,255,255,.085);
+ --text:#f2eee6;--muted:#a6a69f;--soft:#d1c9bb;--sage:#a8b9a2;--lav:#b9b0d1;
+ --gold:#d5bd8a;--rose:#c99c9d;--shadow:0 18px 50px rgba(0,0,0,.22);
+ --radius:22px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(168,185,162,.09),transparent 30%),radial-gradient(ellipse at 90% 15%,rgba(185,176,209,.08),transparent 28%),var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh;max-width:1600px;margin:auto}
+.sidebar{padding:28px 17px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:rgba(22,24,28,.76);backdrop-filter:blur(24px);z-index:5}
+.brand{padding:5px 12px 28px}.brand-name{font:600 25px 'Playfair Display',serif;letter-spacing:2px}.brand-sub{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}
+.nav-label{color:#777a7b;font-size:10px;letter-spacing:1.8px;padding:12px 12px 8px;text-transform:uppercase}
+.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#aaa9a4;text-align:left;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;transition:.2s}
+.nav button:hover{background:rgba(255,255,255,.055);color:var(--text)}.nav button.active{background:linear-gradient(110deg,rgba(168,185,162,.18),rgba(185,176,209,.10));color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.nav .ico{width:20px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:14px 12px;color:var(--muted);font-size:11px;line-height:1.6}
+main{padding:34px clamp(18px,4vw,58px) 90px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:700}.date{color:var(--muted);font-size:12px}
+h1,h2,h3,p{margin-top:0}h1{font:600 clamp(30px,4vw,43px) 'Playfair Display',serif;letter-spacing:-.7px;margin:8px 0 8px}h2{font:600 23px 'Playfair Display',serif;margin:0 0 7px}h3{font-size:14px;margin:0 0 12px}.subtitle{color:var(--muted);line-height:1.6;margin:0}.view{display:none;animation:fade .35s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);backdrop-filter:blur(18px);min-width:0}
+.card.soft{background:rgba(255,255,255,.025);box-shadow:none}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.muted{color:var(--muted)}.small{font-size:11px}.tiny{font-size:10px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:17px}.hero-main{min-height:230px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 80% 10%,rgba(168,185,162,.15),transparent 40%),linear-gradient(135deg,#252a2d,#20232b)}
+.hero-main .quote{font:500 22px 'Playfair Display',serif;max-width:410px;line-height:1.35}.hero-bottom{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;background:var(--sage);border-radius:50%;display:inline-block}
+.pet-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(185,176,209,.18),transparent 52%),linear-gradient(145deg,#292b35,#22252b);text-align:center}
+.pet-stage{height:135px;display:grid;place-items:center;position:relative}.pet-orbit{position:absolute;width:118px;height:118px;border:1px solid rgba(220,215,230,.12);border-radius:50%;animation:spin 24s linear infinite}.pet-orbit:after{content:'';position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;top:12px;left:18px;box-shadow:0 0 12px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}.pet{font-size:76px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite;z-index:1;user-select:none}@keyframes bob{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.pet-name{font:600 19px 'Playfair Display',serif}.pet-line{font-size:11px;color:var(--muted);margin:5px 0 12px}.pet-actions{display:flex;justify-content:center;gap:7px}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:9px 13px;border-radius:12px;font-size:12px;transition:.2s}.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}.btn.primary{background:var(--sage);color:#1b211c;border-color:transparent;font-weight:700}.btn.ghost{background:transparent}.btn.danger{color:#e0aaaa}
+.stat{padding:17px}.stat-label{color:var(--muted);font-size:11px}.stat-value{font:600 27px 'Playfair Display',serif;margin:7px 0 3px}.stat-note{font-size:10px;color:var(--sage)}
+.progress{height:7px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}.progress>span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--sage),#c5c6a9);transition:width .4s}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:27px 0 13px;gap:12px}.section-title h2{margin:0}.habit-list{display:grid;gap:8px}.habit{display:flex;align-items:center;gap:12px;padding:11px 12px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.045);border-radius:14px;transition:.2s}.habit.done{background:rgba(168,185,162,.09);border-color:rgba(168,185,162,.2)}.check{width:23px;height:23px;border:1px solid rgba(255,255,255,.22);border-radius:8px;display:grid;place-items:center;color:#182018;flex:none}.habit.done .check{background:var(--sage);border-color:var(--sage)}.habit-name{flex:1}.habit-name strong{display:block;font-size:12px;font-weight:600}.habit-name small{color:var(--muted);font-size:10px}.habit-streak{font-size:10px;color:var(--gold)}
+.task-row{display:flex;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.task-row:last-child{border:0}.task-row span{flex:1}.task-row.done span{text-decoration:line-through;color:var(--muted)}
+.field{width:100%;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);outline:none}.field:focus{border-color:rgba(168,185,162,.55)}textarea.field{min-height:130px;resize:vertical}.form-row{display:flex;gap:8px;flex-wrap:wrap}.form-row>*{flex:1;min-width:120px}
+.tag{display:inline-flex;padding:5px 9px;border-radius:99px;background:rgba(168,185,162,.12);color:var(--sage);font-size:10px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.month-label{font:600 23px 'Playfair Display',serif}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.day-name{text-align:center;color:var(--muted);font-size:10px;padding:8px 0}.day{min-height:75px;border:1px solid rgba(255,255,255,.055);border-radius:12px;padding:8px;background:rgba(255,255,255,.018);font-size:11px;position:relative;cursor:pointer;transition:.2s}.day:hover{background:rgba(255,255,255,.07)}.day.today{border-color:var(--sage);background:rgba(168,185,162,.09)}.day.selected{box-shadow:inset 0 0 0 1px var(--lav);background:rgba(185,176,209,.09)}.day.muted-day{opacity:.3}.day .num{font-weight:600}.day .event-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;margin:7px 2px 0 0}.calendar-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.7fr);gap:15px}
+.journal-entry{padding:14px 0;border-bottom:1px solid var(--line)}.journal-entry:last-child{border:0}.journal-entry h3{margin:0 0 5px;font:600 16px 'Playfair Display',serif}.journal-entry p{color:var(--muted);font-size:12px;line-height:1.6;white-space:pre-wrap;margin:7px 0}
+.wheel-wrap{display:grid;grid-template-columns:minmax(230px,1fr) minmax(220px,1fr);gap:18px;align-items:center}.wheel-list{display:grid;gap:10px}.wheel-item{display:grid;grid-template-columns:1fr 100px 25px;align-items:center;gap:8px;font-size:11px}.wheel-item input{width:100%;accent-color:var(--sage)}
+.water-glass{width:70px;height:105px;border:2px solid rgba(220,230,230,.5);border-top:0;border-radius:0 0 18px 18px;position:relative;overflow:hidden;margin:12px auto 7px;transform:perspective(80px) rotateX(-2deg)}.water-fill{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(180deg,rgba(164,198,207,.65),rgba(117,158,174,.85));transition:height .5s;border-radius:0 0 15px 15px}.water-fill:before{content:'';position:absolute;top:-4px;left:-10%;width:120%;height:8px;background:rgba(211,236,237,.4);border-radius:50%}
+.chart{height:160px;display:flex;align-items:end;gap:8px;padding:10px 4px 0}.bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}.bar{width:100%;max-width:28px;min-height:3px;background:linear-gradient(180deg,var(--lav),rgba(185,176,209,.35));border-radius:7px 7px 2px 2px}.bar-label{font-size:9px;color:var(--muted)}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.mobile-head{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#e8e3d8;color:#222;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(7px);display:none;place-items:center;z-index:20;padding:18px}.modal-back.show{display:grid}.modal{width:min(440px,100%);background:#252930;border:1px solid var(--line);border-radius:22px;padding:21px;box-shadow:var(--shadow)}.modal h2{margin-bottom:15px}
+.mobile-nav{display:none}
+@media(max-width:900px){.app{grid-template-columns:205px minmax(0,1fr)}.grid.four{grid-template-columns:repeat(2,1fr)}main{padding:25px 22px 60px}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}main{padding:22px 15px 100px}.mobile-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.mobile-brand{font:600 20px 'Playfair Display',serif;letter-spacing:1.5px}.topbar{margin-bottom:20px}.hero{grid-template-columns:1fr}.hero-main{min-height:190px}.pet-stage{height:120px}.grid.two,.grid.three{grid-template-columns:1fr 1fr}.grid.three .card:last-child{grid-column:span 2}.calendar-layout{grid-template-columns:1fr}.day{min-height:52px;padding:6px}.wheel-wrap{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));background:rgba(25,27,32,.92);backdrop-filter:blur(22px);border-top:1px solid var(--line)}.mobile-nav button{background:none;border:0;color:var(--muted);font-size:9px;display:grid;gap:3px;justify-items:center;min-width:42px}.mobile-nav button.active{color:var(--sage)}.mobile-nav b{font-size:17px;font-weight:400}.wheel-item{grid-template-columns:1fr 90px 20px}}
+@media(max-width:390px){.grid.two{grid-template-columns:1fr}.grid.three .card:last-child{grid-column:auto}.stat-value{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-name">LOCK IN.</div><div class="brand-sub">YOUR 2027 COMPANION</div></div>
+ <div class="nav-label">Workspace</div>
+ <nav class="nav" id="sideNav">
+  <button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
+  <button data-view="habits"><span class="ico">✳</span>Habits</button>
+  <button data-view="calendar"><span class="ico">▦</span>Calendar</button>
+  <button data-view="journal"><span class="ico">▤</span>Journal</button>
+  <button data-view="goals"><span class="ico">◎</span>Goals</button>
+  <div class="nav-label">Development</div>
+  <button data-view="study"><span class="ico">⌑</span>Study planner</button>
+  <button data-view="badminton"><span class="ico">⌁</span>Badminton</button>
+  <button data-view="gym"><span class="ico">↗</span>Gym & recovery</button>
+  <button data-view="growth"><span class="ico">◌</span>Life balance</button>
+  <button data-view="finance"><span class="ico">€</span>Projects & money</button>
+ </nav>
+ <div class="side-bottom">A little better, a little more often.<br><span id="saveStatus">Your data is saved on this device.</span></div>
+</aside>
+<main>
+ <div class="mobile-head"><div class="mobile-brand">LOCK IN.</div><span class="tag">2027 EDITION</span></div>
+ <div class="topbar"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><div class="date" id="todayText"></div></div><button class="btn" onclick="openBackup()">↥ Backup</button></div>
+
+ <section class="view active" id="view-home">
+  <div class="hero">
+   <div class="card hero-main">
+    <div><div class="eyebrow">A FRESH PAGE</div><h1 id="greeting">Make today count.</h1><p class="subtitle">Small actions, repeated with care, become something bigger.</p></div>
+    <div class="hero-bottom"><span class="dot"></span><span id="quoteLine">Show up for the life you're building.</span></div>
+   </div>
+   <div class="card pet-card">
+    <div class="card-head"><span class="eyebrow">YOUR COMPANION</span><button class="btn ghost" onclick="renamePet()">Edit</button></div>
+    <div class="pet-stage"><div class="pet-orbit"></div><div class="pet" id="petArt">🦊</div></div>
+    <div class="pet-name" id="petName">Miso</div><div class="pet-line" id="petMood">Your little companion is ready for today.</div>
+    <div class="progress"><span id="petXP" style="width:0%"></span></div>
+    <div class="pet-actions" style="margin-top:12px"><button class="btn" onclick="petInteract()">♡ Give a little love</button><button class="btn" onclick="petCelebrate()">✧ Celebrate</button></div>
+   </div>
+  </div>
+  <div class="grid four" id="statsGrid">
+   <div class="card stat"><div class="stat-label">Today's habits</div><div class="stat-value" id="statHabits">0/0</div><div class="stat-note">One step at a time</div></div>
+   <div class="card stat"><div class="stat-label">Current streak</div><div class="stat-value" id="statStreak">0 days</div><div class="stat-note">Consistency over perfection</div></div>
+   <div class="card stat"><div class="stat-label">Study sessions</div><div class="stat-value" id="statStudy">0</div><div class="stat-note">Logged this week</div></div>
+   <div class="card stat"><div class="stat-label">Journal entries</div><div class="stat-value" id="statJournal">0</div><div class="stat-note">Your story, saved</div></div>
+  </div>
+  <div class="section-title"><div><div class="eyebrow">TODAY</div><h2>Your daily rhythm</h2></div><button class="btn" onclick="showView('habits')">All habits ↗</button></div>
+  <div class="grid two">
+   <div class="card"><div class="card-head"><h3>Daily habits</h3><span class="tag" id="habitPercent">0% done</span></div><div class="progress" style="margin-bottom:14px"><span id="dailyProgress" style="width:0%"></span></div><div class="habit-list" id="homeHabits"></div></div>
+   <div class="card"><div class="card-head"><h3>One important thing</h3><span class="tiny">Keep it focused</span></div><input class="field" id="mainTask" placeholder="What's the one thing that matters today?"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span class="tiny" id="mainTaskState">Not completed yet</span><button class="btn primary" onclick="toggleMainTask()">Mark complete</button></div><div class="section-title" style="margin-top:25px"><h3>Quick note</h3><button class="btn ghost" onclick="showView('journal')">Open journal ↗</button></div><textarea class="field" id="quickNote" placeholder="A thought worth keeping..."></textarea><button class="btn" style="margin-top:8px" onclick="saveQuickNote()">Save note</button></div>
+  </div>
+  <div class="section-title"><div><div class="eyebrow">TAKE A BREATH</div><h2>Care for the basics</h2></div></div>
+  <div class="grid three">
+   <div class="card"><div class="card-head"><h3>Water check-in</h3><span class="tiny" id="waterCount">0 glasses</span></div><div class="water-glass"><div class="water-fill" id="waterFill"></div></div><div style="text-align:center"><button class="btn" onclick="addWater(-1)">−</button> <button class="btn primary" onclick="addWater(1)">+ Add a glass</button></div><p class="tiny" style="text-align:center;margin:10px 0 0">Choose a comfortable hydration goal in Habits.</p></div>
+   <div class="card"><div class="card-head"><h3>Reading ritual</h3><span class="tag">Curiosity</span></div><p class="subtitle">A chapter of a novel, a chapter of learning, and a few words worth remembering.</p><button class="btn" style="margin-top:16px" onclick="showView('habits')">Track reading ↗</button></div>
+   <div class="card"><div class="card-head"><h3>Sleep & reset</h3><span class="tag">Recovery</span></div><p class="subtitle">Rest is part of progress. Make room for a steady routine and enough sleep.</p><button class="btn" style="margin-top:16px" onclick="showView('gym')">Recovery log ↗</button></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-habits">
+  <div class="eyebrow">SHOW UP, YOUR WAY</div><h1>Habits & streaks</h1><p class="subtitle">Build a rhythm that fits real life. Training days and rest days can look different.</p>
+  <div class="grid two" style="margin-top:20px">
+   <div class="card"><div class="card-head"><h3>Today's habits</h3><span class="tag" id="habitsSummary">0 completed</span></div><div class="progress" style="margin-bottom:14px"><span id="habitsProgress" style="width:0%"></span></div><div class="habit-list" id="allHabits"></div></div>
+   <div class="card"><div class="card-head"><h3>Add a habit</h3><span class="tiny">Make it yours</span></div><form id="habitForm"><input class="field" id="habitInput" placeholder="e.g. 10 minutes of stretching" required><select class="field" id="habitCategory" style="margin-top:9px"><option>Personal</option><option>Study</option><option>Badminton</option><option>Gym</option><option>Reading</option><option>Recovery</option><option>Business</option></select><button class="btn primary" style="margin-top:10px;width:100%">+ Add habit</button></form><div class="section-title"><h3>Consistency snapshot</h3></div><div id="habitHistory" class="tiny">Your recent activity will appear here.</div></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-calendar">
+  <div class="eyebrow">MAKE SPACE FOR WHAT MATTERS</div><h1>Your calendar</h1><p class="subtitle">A year of plans, milestones, matches and memories.</p>
+  <div class="card" style="margin-top:20px"><div class="calendar-head"><div><div class="eyebrow">2027 PLANNER</div><div class="month-label" id="monthLabel">January 2027</div></div><div><button class="btn" onclick="changeMonth(-1)">←</button> <button class="btn" onclick="changeMonth(1)">→</button></div></div><div class="calendar" id="calendarGrid"></div></div>
+  <div class="calendar-layout" style="margin-top:15px"><div class="card"><div class="card-head"><h3 id="selectedDateLabel">Selected day</h3><button class="btn" onclick="openEvent()">+ Add event</button></div><div id="dayEvents" class="empty">Select a date to see its plans.</div></div><div class="card"><h3>Upcoming</h3><div id="upcomingEvents" class="tiny">No upcoming events yet.</div></div></div>
+ </section>
+
+ <section class="view" id="view-journal">
+  <div class="eyebrow">A PLACE TO THINK</div><h1>Your journal</h1><p class="subtitle">Keep the ordinary days, the breakthroughs and everything in between.</p>
+  <div class="grid two" style="margin-top:20px">
+   <div class="card"><div class="card-head"><h3>New entry</h3><span class="tag">Saved privately on this device</span></div><input class="field" id="journalTitle" placeholder="Give this entry a title"><div class="form-row" style="margin-top:9px"><input class="field" type="date" id="journalDate"><select class="field" id="journalMood"><option>Steady</option><option>Happy</option><option>Focused</option><option>Grateful</option><option>Tired</option><option>Challenged</option><option>Thoughtful</option></select></div><textarea class="field" id="journalBody" style="margin-top:9px;min-height:210px" placeholder="What happened today? What did you notice, learn or want to remember?"></textarea><div class="form-row" style="margin-top:9px"><input class="field" id="journalTags" placeholder="Tags, separated by commas"><button class="btn primary" onclick="saveJournal()">Save entry</button></div></div>
+   <div class="card"><div class="card-head"><h3>Past entries</h3><input class="field" id="journalSearch" style="max-width:145px" placeholder="Search..." oninput="renderJournals()"></div><div id="journalList"><div class="empty">Your journal starts with the first entry you save.</div></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-goals">
+  <div class="eyebrow">A DIRECTION, NOT A DEADLINE</div><h1>Goals & milestones</h1><p class="subtitle">Turn big ambitions into small, visible next steps.</p>
+  <div class="grid two" style="margin-top:20px" id="goalGrid"></div>
+  <div class="card" style="margin-top:16px"><div class="card-head"><h3>Add a personal goal</h3><span class="tiny">Edit your direction anytime</span></div><form id="goalForm" class="form-row"><input class="field" id="goalName" placeholder="Goal title" required><input class="field" id="goalDetail" placeholder="What would progress look like?"><button class="btn primary">Add goal</button></form></div>
+ </section>
+
+ <section class="view" id="view-study">
+  <div class="eyebrow">LEARN WITH INTENTION</div><h1>Study planner</h1><p class="subtitle">A realistic plan that respects school, travel, training and rest.</p>
+  <div class="grid two" style="margin-top:20px">
+   <div class="card"><div class="card-head"><h3>Today's study plan</h3><button class="btn" onclick="generateStudy()">↻ Suggest plan</button></div><div id="studyPlan" class="empty">Add your timetable and subjects to create a plan.</div></div>
+   <div class="card"><div class="card-head"><h3>Log a study session</h3><span class="tag">Small focused blocks</span></div><form id="studyForm"><input class="field" id="studySubject" placeholder="Subject" required><div class="form-row" style="margin-top:9px"><input class="field" type="number" min="5" max="240" id="studyMinutes" placeholder="Minutes"><input class="field" type="date" id="studyDate"></div><textarea class="field" id="studyNotes" style="margin-top:9px;min-height:75px" placeholder="What did you work on?"></textarea><button class="btn primary" style="margin-top:9px">Save session</button></form></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="card-head"><h3>My weekly timetable</h3><button class="btn" onclick="editTimetable()">Edit timetable</button></div><div id="timetableView" class="tiny">Add your school hours and subjects so the planner can make better suggestions.</div></div>
+  <div class="card" style="margin-top:16px"><h3>Recent study sessions</h3><div id="studyHistory" class="tiny">No sessions logged yet.</div></div>
+ </section>
+
+ <section class="view" id="view-badminton">
+  <div class="eyebrow">PLAY WITH PURPOSE</div><h1>Badminton</h1><p class="subtitle">Track the work behind the performance: practice, tactics, matches and reflection.</p>
+  <div class="grid three" style="margin-top:20px">
+   <div class="card stat"><div class="stat-label">Sessions logged</div><div class="stat-value" id="badSessions">0</div><div class="stat-note">Your work adds up</div></div>
+   <div class="card stat"><div class="stat-label">Matches recorded</div><div class="stat-value" id="badMatches">0</div><div class="stat-note">Learn from each one</div></div>
+   <div class="card stat"><div class="stat-label">Focus areas</div><div class="stat-value" id="badFocus">0</div><div class="stat-note">Skills in development</div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Log a training session</h3><form id="badForm"><input class="field" type="date" id="badDate"><select class="field" id="badType" style="margin-top:9px"><option>Singles</option><option>Doubles</option><option>Footwork</option><option>Technical training</option><option>Match practice</option><option>Conditioning</option></select><textarea class="field" id="badNotes" style="margin-top:9px" placeholder="What went well? What are you working on?"></textarea><button class="btn primary" style="margin-top:9px">Save session</button></form></div>
+   <div class="card"><h3>Match reflection</h3><form id="matchForm"><input class="field" type="date" id="matchDate"><select class="field" id="matchType" style="margin-top:9px"><option>Singles</option><option>Doubles</option><option>Mixed doubles</option></select><input class="field" id="matchResult" style="margin-top:9px" placeholder="Result / tournament"><textarea class="field" id="matchNotes" style="margin-top:9px" placeholder="What did you learn from this match?"></textarea><button class="btn primary" style="margin-top:9px">Save reflection</button></form></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Development log</h3><div id="badHistory" class="tiny">Your training and match reflections will appear here.</div></div>
+ </section>
+
+ <section class="view" id="view-gym">
+  <div class="eyebrow">TRAIN, RECOVER, REPEAT</div><h1>Gym & recovery</h1><p class="subtitle">Build strength and athletic skills while giving recovery equal importance.</p>
+  <div class="grid two" style="margin-top:20px">
+   <div class="card"><h3>Workout log</h3><form id="gymForm"><input class="field" type="date" id="gymDate"><input class="field" id="gymFocus" style="margin-top:9px" placeholder="Session focus (e.g. upper body)"><textarea class="field" id="gymNotes" style="margin-top:9px" placeholder="Exercises, sets, reps and how the session felt"></textarea><button class="btn primary" style="margin-top:9px">Save workout</button></form></div>
+   <div class="card"><h3>Recovery check-in</h3><form id="recoveryForm"><input class="field" type="date" id="recoveryDate"><select class="field" id="sleepQuality" style="margin-top:9px"><option>Restful</option><option>Okay</option><option>Interrupted</option><option>Need an earlier night</option></select><textarea class="field" id="recoveryNotes" style="margin-top:9px" placeholder="Energy, rest, mobility or anything to remember"></textarea><button class="btn primary" style="margin-top:9px">Save check-in</button></form></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Training & recovery history</h3><div id="gymHistory" class="tiny">No entries yet.</div></div>
+ </section>
+
+ <section class="view" id="view-growth">
+  <div class="eyebrow">A LIFE WITH ROOM TO GROW</div><h1>Life balance</h1><p class="subtitle">Check in with different areas of life. This is reflection, not a score of your worth.</p>
+  <div class="card" style="margin-top:20px"><div class="card-head"><h3>Wheel of life</h3><button class="btn" onclick="saveWheel()">Save check-in</button></div><div class="wheel-wrap"><canvas id="wheelCanvas" width="360" height="360" style="width:100%;max-width:360px;margin:auto"></canvas><div class="wheel-list" id="wheelInputs"></div></div><p class="tiny" style="margin:15px 0 0">Rate how supported or satisfied each area feels right now. You can change these at any time.</p></div>
+  <div class="card" style="margin-top:16px"><h3>My balance reflections</h3><div id="wheelHistory" class="tiny">Save a check-in to build your history.</div></div>
+  <div class="card" style="margin-top:16px"><h3>From scrolling to creating</h3><p class="subtitle">Notice the actions that make your day feel more intentional.</p><div class="grid two" style="margin-top:14px"><div><div class="eyebrow">INTENTIONAL TIME</div><div class="stat-value" id="intentionalCount">0</div><div class="tiny">Study, reading, training and creating habits completed this week.</div></div><div><div class="eyebrow">A SMALL RESET</div><p class="subtitle">Choose one screen-free activity to make room for today.</p><button class="btn" onclick="toast('Try a short walk, a chapter, or a few minutes of quiet focus.')">Give me an idea</button></div></div></div>
+ </section>
+
+ <section class="view" id="view-finance">
+  <div class="eyebrow">BUILD SOMETHING OF YOUR OWN</div><h1>Projects & money</h1><p class="subtitle">Learn useful skills, build small projects and keep a clear record of what you earn and spend.</p>
+  <div class="grid two" style="margin-top:20px">
+   <div class="card"><h3>Log income or spending</h3><form id="moneyForm"><select class="field" id="moneyType"><option value="income">Income</option><option value="expense">Expense</option></select><input class="field" id="moneyAmount" type="number" min="0" step=".01" style="margin-top:9px" placeholder="Amount (€)" required><input class="field" id="moneyLabel" style="margin-top:9px" placeholder="What was it for?" required><input class="field" id="moneyDate" type="date" style="margin-top:9px"><button class="btn primary" style="margin-top:9px">Save transaction</button></form></div>
+   <div class="card"><div class="eyebrow">THIS YEAR</div><div class="stat-value" id="moneyBalance">€0.00</div><div class="tiny">Recorded income minus expenses</div><div class="section-title"><h3>Project ideas</h3></div><form id="projectForm" class="form-row"><input class="field" id="projectName" placeholder="A skill or project to explore"><button class="btn">Add</button></form><div id="projectList" style="margin-top:10px"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Transactions</h3><div id="moneyHistory" class="tiny">No transactions recorded yet.</div></div>
+ </section>
+
+ <div class="section-title" style="margin-top:35px"><span class="tiny">LOCK IN · 2027</span><span class="tiny">Your progress belongs to you.</span></div>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+ <button class="active" data-view="home"><b>⌂</b>Home</button><button data-view="habits"><b>✳</b>Habits</button><button data-view="calendar"><b>▦</b>Calendar</button><button data-view="journal"><b>▤</b>Journal</button><button data-view="goals"><b>◎</b>Goals</button><button data-view="study"><b>⌑</b>Study</button>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modalBack"><div class="modal" id="modalContent"></div></div>
+<script>
+const KEY='lockin_2027_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const defaultHabits=[
+ ['Badminton session','Badminton'],['Gym session','Gym'],['Study today','Study'],['One important daily task','Personal'],
+ ['Side-hustle / project work','Business'],['Read a novel chapter','Reading'],['Read a self-improvement chapter','Reading'],
+ ['Summarise what I read','Reading'],['Write down 3 new words','Reading'],['Keep a steady sleep routine','Recovery'],['Wake up by 7 AM','Recovery']
+];
+const defaultGoals=[
+ {name:'Build a small income stream',detail:'Learn, experiment and work towards a sustainable project.',progress:0},
+ {name:'Grow as a singles player',detail:'Develop match craft, consistency and tournament performance.',progress:0},
+ {name:'Improve academically',detail:'Build a reliable study routine and strengthen challenging subjects.',progress:0},
+ {name:'Become stronger and more athletic',detail:'Train consistently, develop skills and recover well.',progress:0},
+ {name:'Read and keep learning',detail:'Make reading, reflection and curiosity part of everyday life.',progress:0}
+];
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function initData(){
+ data.habits??=defaultHabits.map((h,i)=>({id:'h'+i,name:h[0],cat:h[1],active:true}));
+ data.checks??={};data.water??={};data.mainTasks??={};data.quickNotes??={};
+ data.pet??={name:'Miso',xp:0,level:1,interactions:0};
+ data.events??=[];data.journals??=[];data.goals??=defaultGoals;data.study??=[];data.timetable??={};
+ data.badminton??=[];data.matches??=[];data.gym??=[];data.recovery??=[];data.wheel??=[];data.wheelValues??={};
+ data.money??=[];data.projects??=[];
+}
+initData();
+function save(){localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('saveStatus').textContent='Saved just now · this device';}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='calendar')renderCalendar();if(v==='journal')renderJournals();if(v==='goals')renderGoals();if(v==='growth')renderWheel();if(v==='study')renderStudy();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function dateLabel(d){return new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function dayChecks(){return data.checks[today()]??{}}
+function isDone(id){return !!dayChecks()[id]}
+function setHabit(id,val){data.checks[today()]??={};data.checks[today()][id]=val; if(val){data.pet.xp+=5;toast('Nice work — your companion gained a little XP.')}save();renderAll()}
+function habitHTML(h){return `<div class="habit ${isDone(h.id)?'done':''}" onclick="setHabit('${h.id}',${!isDone(h.id)})"><div class="check">${isDone(h.id)?'✓':''}</div><div class="habit-name"><strong>${esc(h.name)}</strong><small>${esc(h.cat)}</small></div><span class="habit-streak">${isDone(h.id)?'Done':'○'}</span></div>`}
+function renderHabits(){
+ let active=data.habits.filter(h=>h.active);let done=active.filter(h=>isDone(h.id)).length;let pct=active.length?Math.round(done/active.length*100):0;
+ document.getElementById('homeHabits').innerHTML=active.slice(0,6).map(habitHTML).join('')||'<div class="empty">Add a habit to begin.</div>';
+ document.getElementById('allHabits').innerHTML=active.map(h=>habitHTML(h)+`<div style="text-align:right;margin:-5px 5px 8px"><button class="btn ghost danger small" onclick="event.stopPropagation();removeHabit('${h.id}')">Remove</button></div>`).join('')||'<div class="empty">No habits yet.</div>';
+ ['dailyProgress','habitsProgress'].forEach(id=>document.getElementById(id).style.width=pct+'%');
+ document.getElementById('habitPercent').textContent=pct+'% done';document.getElementById('habitsSummary').textContent=done+'/'+active.length+' completed';
+ document.getElementById('statHabits').textContent=done+'/'+active.length;
+ document.getElementById('habitHistory').textContent=Object.keys(data.checks).sort().slice(-7).map(d=>d.slice(5)+': '+Object.values(data.checks[d]).filter(Boolean).length+' done').join(' · ')||'Your recent activity will appear here.';
+ document.getElementById('intentionalCount').textContent=weekDone();
+}
+function weekDone(){let keys=Object.keys(data.checks).sort().slice(-7);return keys.reduce((n,k)=>n+Object.entries(data.checks[k]).filter(([id,v])=>v).length,0)}
+function streak(){let n=0,d=new Date();for(let i=0;i<366;i++){let k=d.toISOString().slice(0,10);let checks=data.checks[k]||{};if(Object.values(checks).some(Boolean)){n++;d.setDate(d.getDate()-1)}else if(i===0){d.setDate(d.getDate()-1)}else break}return n}
+function petRender(){let p=data.pet;let stage=Math.min(4,Math.floor(p.xp/100));let pets=['🦊','🐈','🦝','🐉','🦄'];document.getElementById('petArt').textContent=pets[stage];document.getElementById('petName').textContent=p.name;document.getElementById('petXP').style.width=(p.xp%100)+'%';document.getElementById('petMood').textContent=['A curious little companion.','Your companion is settling in.','A little more confident every day.','Your companion is glowing with progress.','A bright, joyful companion.'][stage];document.getElementById('statStreak').textContent=streak()+' days'}
+function petInteract(){data.pet.interactions++;data.pet.xp+=2;save();petRender();toast(data.pet.name+' is happy to see you.')}
+function petCelebrate(){data.pet.xp+=3;save();petRender();toast('A tiny celebration for showing up!')}
+function renamePet(){modal(`<h2>Name your companion</h2><input class="field" id="newPetName" value="${esc(data.pet.name)}"><div class="form-row" style="margin-top:14px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="data.pet.name=document.getElementById('newPetName').value.trim()||'Miso';save();petRender();closeModal()">Save name</button></div>`)}
+function toggleMainTask(){let k=today();data.mainTasks[k]??={text:document.getElementById('mainTask').value,done:false};data.mainTasks[k].text=document.getElementById('mainTask').value;data.mainTasks[k].done=!data.mainTasks[k].done;if(data.mainTasks[k].done)data.pet.xp+=5;save();renderHome();toast(data.mainTasks[k].done?'One important thing complete.':'Task reopened.')}
+function saveQuickNote(){data.quickNotes[today()]=document.getElementById('quickNote').value;save();toast('Quick note saved.')}
+function renderHome(){let t=data.mainTasks[today()]||{text:'',done:false};document.getElementById('mainTask').value=t.text;document.getElementById('mainTaskState').textContent=t.done?'Completed ✓':'Not completed yet';document.getElementById('quickNote').value=data.quickNotes[today()]||'';let w=data.water[today()]||0;document.getElementById('waterCount').textContent=w+' glasses';document.getElementById('waterFill').style.height=Math.min(100,w*16.66)+'%';document.getElementById('statJournal').textContent=data.journals.length;document.getElementById('statStudy').textContent=data.study.filter(s=>withinWeek(s.date)).length;document.getElementById('greeting').textContent=new Date().getHours()<12?'Make this morning count.':new Date().getHours()<18?'Make today count.':'A good day to reset.'}
+function addWater(n){data.water[today()]=Math.max(0,(data.water[today()]||0)+n);save();renderHome()}
+function withinWeek(d){let x=new Date(d+'T12:00:00'),now=new Date();return (now-x)/86400000<7&&(now-x)/86400000>=0}
+document.getElementById('habitForm').onsubmit=e=>{e.preventDefault();let name=document.getElementById('habitInput').value.trim();if(!name)return;data.habits.push({id:'h'+Date.now(),name,cat:document.getElementById('habitCategory').value,active:true});save();e.target.reset();renderAll();toast('Habit added.')};
+function removeHabit(id){if(!confirm('Remove this habit from your tracker?'))return;data.habits=data.habits.filter(h=>h.id!==id);save();renderAll()}
+let calDate=new Date(2027,0,1),selectedDate='2027-01-01';
+function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar()}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth();document.getElementById('monthLabel').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();let names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let html=names.map(n=>`<div class="day-name">${n}</div>`).join('');for(let i=0;i<42;i++){let num,month=m,year=y,muted=false;if(i<first){num=prev-first+i+1;month=m-1;muted=true}else if(i>=first+days){num=i-first-days+1;month=m+1;muted=true}else num=i-first+1;let dt=new Date(year,month,num),key=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');let has=data.events.some(e=>e.date===key);html+=`<div class="day ${muted?'muted-day':''} ${key===today()?'today':''} ${key===selectedDate?'selected':''}" onclick="selectDate('${key}')"><span class="num">${num}</span>${has?'<br><span class="event-dot"></span>':''}</div>`}document.getElementById('calendarGrid').innerHTML=html;renderDayEvents();renderUpcoming()}
+function selectDate(d){selectedDate=d;calDate=new Date(d+'T12:00:00');renderCalendar()}
+function renderDayEvents(){document.getElementById('selectedDateLabel').textContent=dateLabel(selectedDate);let ev=data.events.filter(e=>e.date===selectedDate);document.getElementById('dayEvents').innerHTML=ev.length?ev.map((e,i)=>`<div class="task-row"><span><strong>${esc(e.title)}</strong><small class="muted"> · ${esc(e.time||'All day')} · ${esc(e.type||'Personal')}</small></span><button class="btn ghost danger" onclick="deleteEvent('${e.id}')">×</button></div>`).join(''):'<div class="empty">Nothing planned yet. Add something worth looking forward to.</div>'}
+function renderUpcoming(){let ev=data.events.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);document.getElementById('upcomingEvents').innerHTML=ev.length?ev.map(e=>`<div class="task-row"><span><strong>${esc(e.title)}</strong><small class="muted" style="display:block">${e.date} · ${esc(e.time||'')}</small></span></div>`).join(''):'No upcoming events yet.'}
+function openEvent(){modal(`<h2>Add calendar event</h2><input class="field" id="evTitle" placeholder="Event name"><input class="field" id="evDate" type="date" value="${selectedDate}" style="margin-top:9px"><div class="form-row" style="margin-top:9px"><input class="field" id="evTime" placeholder="Time (optional)"><select class="field" id="evType"><option>Personal</option><option>School</option><option>Badminton</option><option>Gym</option><option>Deadline</option></select></div><div class="form-row" style="margin-top:14px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveEvent()">Save event</button></div>`)}
+function saveEvent(){let title=document.getElementById('evTitle').value.trim(),date=document.getElementById('evDate').value;if(!title||!date){toast('Add a title and date.');return}data.events.push({id:'e'+Date.now(),title,date,time:document.getElementById('evTime').value,type:document.getElementById('evType').value});save();selectedDate=date;closeModal();renderCalendar();toast('Event added.')}
+function deleteEvent(id){data.events=data.events.filter(e=>e.id!==id);save();renderCalendar()}
+document.getElementById('journalDate').value=today();
+function saveJournal(){let body=document.getElementById('journalBody').value.trim();if(!body){toast('Write a little something first.');return}data.journals.unshift({id:'j'+Date.now(),title:document.getElementById('journalTitle').value.trim()||'Untitled entry',date:document.getElementById('journalDate').value||today(),mood:document.getElementById('journalMood').value,tags:document.getElementById('journalTags').value,body});save();document.getElementById('journalTitle').value='';document.getElementById('journalBody').value='';document.getElementById('journalTags').value='';renderJournals();renderHome();toast('Journal entry saved.')}
+function renderJournals(){let q=(document.getElementById('journalSearch')?.value||'').toLowerCase();let arr=data.journals.filter(j=>(j.title+j.body+j.tags+j.mood).toLowerCase().includes(q));document.getElementById('journalList').innerHTML=arr.length?arr.map(j=>`<div class="journal-entry"><div class="tiny">${j.date} · ${esc(j.mood)} ${j.tags?'· '+esc(j.tags):''}</div><h3>${esc(j.title)}</h3><p>${esc(j.body)}</p><button class="btn ghost danger" onclick="deleteJournal('${j.id}')">Delete</button></div>`).join(''):'<div class="empty">No matching entries. Your saved writing stays here.</div>'}
+function deleteJournal(id){if(!confirm('Delete this journal entry permanently?'))return;data.journals=data.journals.filter(j=>j.id!==id);save();renderJournals();renderHome()}
+function renderGoals(){document.getElementById('goalGrid').innerHTML=data.goals.map((g,i)=>`<div class="card"><div class="card-head"><span class="tag">2027 direction</span><button class="btn ghost danger" onclick="deleteGoal(${i})">×</button></div><h2>${esc(g.name)}</h2><p class="subtitle">${esc(g.detail||'Add a description to make this goal actionable.')}</p><div class="section-title"><span class="tiny">Milestone progress</span><strong>${g.progress||0}%</strong></div><input type="range" min="0" max="100" value="${g.progress||0}" style="width:100%;accent-color:var(--sage)" oninput="updateGoal(${i},this.value)"><div class="tiny" style="margin-top:7px">Update this when you have a meaningful milestone.</div></div>`).join('')}
+function updateGoal(i,v){data.goals[i].progress=Number(v);save();document.querySelectorAll('#goalGrid .card')[i].querySelector('strong').textContent=v+'%'}
+function deleteGoal(i){if(confirm('Remove this goal?')){data.goals.splice(i,1);save();renderGoals()}}
+document.getElementById('goalForm').onsubmit=e=>{e.preventDefault();data.goals.push({name:document.getElementById('goalName').value,detail:document.getElementById('goalDetail').value,progress:0});save();e.target.reset();renderGoals()};
+function editTimetable(){modal(`<h2>Your school timetable</h2><p class="tiny">Add your usual start and end times. Add subjects separated by commas. You can refine individual weekdays later.</p><label class="tiny">School start</label><input class="field" id="schoolStart" value="${data.timetable.start||'08:00'}" type="time"><label class="tiny">School end (usual)</label><input class="field" id="schoolEnd" value="${data.timetable.end||'13:10'}" type="time"><label class="tiny">Tuesday end</label><input class="field" id="tueEnd" value="${data.timetable.tuesday||'16:10'}" type="time"><label class="tiny">Travel each way (minutes)</label><input class="field" id="travel" type="number" value="${data.timetable.travel??20}"><label class="tiny">Subjects</label><input class="field" id="subjects" value="${esc(data.timetable.subjects||'Math, German, English, French, Chemistry, Biology, History, Informatics')}" ><div class="form-row" style="margin-top:14px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveTimetable()">Save timetable</button></div>`)}
+function saveTimetable(){data.timetable={start:document.getElementById('schoolStart').value,end:document.getElementById('schoolEnd').value,tuesday:document.getElementById('tueEnd').value,travel:Number(document.getElementById('travel').value),subjects:document.getElementById('subjects').value};save();closeModal();renderStudy();toast('Timetable saved.')}
+function generateStudy(){if(!data.timetable.start){editTimetable();return}let d=new Date(),day=d.getDay(),end=day===2?data.timetable.tuesday:data.timetable.end;let subjects=(data.timetable.subjects||'Math, German, English').split(',').map(s=>s.trim()).filter(Boolean);let urgent=subjects.slice(0,3);let html=`<div class="task-row"><span><strong>${data.timetable.start}–${end}</strong><small class="muted" style="display:block">School · travel ${data.timetable.travel||20} min each way</small></span></div>`;let start=day===2?17:Math.max(14,Number((end||'13:10').slice(0,2))+1);let slots=[['15:30','16:00'],['16:10','16:40'],['17:00','17:30']];if(day===2)slots=[['17:00','17:25'],['17:35','18:00']];urgent.slice(0,slots.length).forEach((s,i)=>html+=`<div class="task-row"><span><strong>${slots[i][0]}–${slots[i][1]} · ${esc(s)}</strong><small class="muted" style="display:block">Focused study · adjust around training and homework</small></span></div>`);html+='<p class="tiny" style="margin-top:12px">Suggested starting point only. Add your badminton and gym commitments to the calendar and adjust this plan to your real day. Leave room for breaks and rest.</p>';document.getElementById('studyPlan').innerHTML=html}
+function renderStudy(){document.getElementById('timetableView').innerHTML=data.timetable.start?`School: ${data.timetable.start}–${data.timetable.end} · Tuesday until ${data.timetable.tuesday} · Travel ${data.timetable.travel} min · Subjects: ${esc(data.timetable.subjects)}`:'Add your school hours and subjects to get started.';document.getElementById('studyHistory').innerHTML=data.study.length?data.study.slice(0,8).map(s=>`<div class="task-row"><span><strong>${esc(s.subject)}</strong><small class="muted" style="display:block">${s.date} · ${s.minutes} min · ${esc(s.notes||'')}</small></span></div>`).join(''):'No sessions logged yet.'}
+document.getElementById('studyForm').onsubmit=e=>{e.preventDefault();data.study.unshift({subject:document.getElementById('studySubject').value,minutes:Number(document.getElementById('studyMinutes').value)||25,date:document.getElementById('studyDate').value||today(),notes:document.getElementById('studyNotes').value});data.pet.xp+=5;save();e.target.reset();renderStudy();renderHome();toast('Study session saved.')}
+function renderBadminton(){document.getElementById('badSessions').textContent=data.badminton.length;document.getElementById('badMatches').textContent=data.matches.length;document.getElementById('badFocus').textContent=new Set(data.badminton.map(x=>x.type)).size;let all=[...data.badminton.map(x=>({...x,kind:'Training'})),...data.matches.map(x=>({...x,kind:'Match'}))].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('badHistory').innerHTML=all.length?all.map(x=>`<div class="task-row"><span><strong>${x.kind} · ${esc(x.type)}</strong><small class="muted" style="display:block">${x.date} · ${esc(x.notes||x.result||'')}</small></span></div>`).join(''):'Your training and match reflections will appear here.'}
+document.getElementById('badForm').onsubmit=e=>{e.preventDefault();data.badminton.unshift({date:document.getElementById('badDate').value||today(),type:document.getElementById('badType').value,notes:document.getElementById('badNotes').value});data.pet.xp+=5;save();e.target.reset();renderBadminton();toast('Training logged.')}
+document.getElementById('matchForm').onsubmit=e=>{e.preventDefault();data.matches.unshift({date:document.getElementById('matchDate').value||today(),type:document.getElementById('matchType').value,result:document.getElementById('matchResult').value,notes:document.getElementById('matchNotes').value});save();e.target.reset();renderBadminton();toast('Match reflection saved.')}
+function renderGym(){let all=[...data.gym.map(x=>({...x,kind:'Workout'})),...data.recovery.map(x=>({...x,kind:'Recovery'}))].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('gymHistory').innerHTML=all.length?all.map(x=>`<div class="task-row"><span><strong>${x.kind} · ${esc(x.focus||x.quality||'Check-in')}</strong><small class="muted" style="display:block">${x.date} · ${esc(x.notes||'')}</small></span></div>`).join(''):'No entries yet.'}
+document.getElementById('gymForm').onsubmit=e=>{e.preventDefault();data.gym.unshift({date:document.getElementById('gymDate').value||today(),focus:document.getElementById('gymFocus').value,notes:document.getElementById('gymNotes').value});data.pet.xp+=5;save();e.target.reset();renderGym();toast('Workout saved.')}
+document.getElementById('recoveryForm').onsubmit=e=>{e.preventDefault();data.recovery.unshift({date:document.getElementById('recoveryDate').value||today(),quality:document.getElementById('sleepQuality').value,notes:document.getElementById('recoveryNotes').value});save();e.target.reset();renderGym();toast('Recovery check-in saved.')}
+const wheelCats=['Academics','Badminton','Fitness','Rest & recovery','Projects','Learning','Relationships','Personal wellbeing'];
+function renderWheel(){document.getElementById('wheelInputs').innerHTML=wheelCats.map((c,i)=>`<label class="wheel-item"><span>${c}</span><input type="range" min="1" max="10" value="${data.wheelValues[i]||5}" oninput="data.wheelValues[${i}]=Number(this.value);document.getElementById('wv${i}').textContent=this.value;drawWheel()"><b id="wv${i}">${data.wheelValues[i]||5}</b></label>`).join('');drawWheel();document.getElementById('wheelHistory').innerHTML=data.wheel.length?data.wheel.slice(-6).reverse().map(w=>`<div class="task-row"><span>${w.date}</span><span class="muted">${w.values.join(' · ')}</span></div>`).join(''):'Save a check-in to build your history.'}
+function drawWheel(){let c=document.getElementById('wheelCanvas');if(!c)return;let ctx=c.getContext('2d'),cx=180,cy=180,r=135;ctx.clearRect(0,0,360,360);for(let ring=2;ring<=10;ring+=2){ctx.beginPath();for(let i=0;i<8;i++){let a=-Math.PI/2+i*Math.PI/4,x=cx+Math.cos(a)*r*ring/10,y=cy+Math.sin(a)*r*ring/10;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.strokeStyle='rgba(230,230,230,.12)';ctx.stroke()}let vals=wheelCats.map((_,i)=>data.wheelValues[i]||5);ctx.beginPath();vals.forEach((v,i)=>{let a=-Math.PI/2+i*Math.PI/4,x=cx+Math.cos(a)*r*v/10,y=cy+Math.sin(a)*r*v/10;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle='rgba(168,185,162,.22)';ctx.fill();ctx.strokeStyle='#a8b9a2';ctx.lineWidth=2;ctx.stroke();vals.forEach((v,i)=>{let a=-Math.PI/2+i*Math.PI/4;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r*v/10,cy+Math.sin(a)*r*v/10,4,0,Math.PI*2);ctx.fillStyle='#d5bd8a';ctx.fill()})}
+function saveWheel(){data.wheel.push({date:today(),values:wheelCats.map((_,i)=>data.wheelValues[i]||5)});save();renderWheel();toast('Balance check-in saved.')}
+document.getElementById('moneyForm').onsubmit=e=>{e.preventDefault();data.money.unshift({type:document.getElementById('moneyType').value,amount:Number(document.getElementById('moneyAmount').value),label:document.getElementById('moneyLabel').value,date:document.getElementById('moneyDate').value||today()});save();e.target.reset();renderMoney();toast('Transaction saved.')}
+document.getElementById('projectForm').onsubmit=e=>{e.preventDefault();let n=document.getElementById('projectName').value.trim();if(!n)return;data.projects.push(n);save();e.target.reset();renderMoney()}
+function renderMoney(){let balance=data.money.reduce((n,x)=>n+(x.type==='income'?x.amount:-x.amount),0);document.getElementById('moneyBalance').textContent='€'+balance.toFixed(2);document.getElementById('moneyHistory').innerHTML=data.money.length?data.money.map(x=>`<div class="task-row"><span><strong>${esc(x.label)}</strong><small class="muted" style="display:block">${x.date} · ${x.type}</small></span><strong style="color:${x.type==='income'?'var(--sage)':'var(--rose)'}">${x.type==='income'?'+':'−'}€${x.amount.toFixed(2)}</strong></div>`).join(''):'No transactions recorded yet.';document.getElementById('projectList').innerHTML=data.projects.map((p,i)=>`<div class="task-row"><span>${esc(p)}</span><button class="btn ghost danger" onclick="data.projects.splice(${i},1);save();renderMoney()">×</button></div>`).join('')||'<div class="tiny">Your project ideas will appear here.</div>'}
+function openBackup(){modal(`<h2>Backup your LOCK IN data</h2><p class="subtitle">Your planner is saved in this browser on this device. Export a backup regularly so you can keep a copy.</p><div class="form-row" style="margin-top:17px"><button class="btn primary" onclick="exportData()">↓ Export JSON</button><button class="btn" onclick="document.getElementById('importFile').click()">↑ Import JSON</button></div><input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"><p class="tiny" style="margin-top:14px">Importing replaces the data currently stored in this browser. Export first if you want to keep both.</p><button class="btn ghost" style="margin-top:8px" onclick="closeModal()">Close</button>`)}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lock-in-2027-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported.')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let parsed=JSON.parse(r.result);if(!parsed||typeof parsed!=='object')throw Error();if(!confirm('Replace your current LOCK IN data with this backup?'))return;data=parsed;initData();save();closeModal();renderAll();toast('Backup restored.')}catch(err){toast('That backup file could not be read.')}};r.readAsText(f)}
+function modal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modalBack').classList.add('show')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+function renderAll(){renderHabits();renderHome();petRender();renderCalendar();renderJournals();renderGoals();renderStudy();renderBadminton();renderGym();renderWheel();renderMoney()}
+document.getElementById('todayText').textContent=dateLabel(today());
+renderAll();
+</script>
+</body>
+</html>
